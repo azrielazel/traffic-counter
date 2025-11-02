@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Traffic Counter</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root{
+      --red: #d32f2f;
+      --green: #388e3c;
+      --blue: #1565c0;
+      --yellow: #fbc02d;
+      --bg: #ffffff;
+      --header-bg: #efefef;
+      --radius: 14px;
+      --gap: 10px;
+      --col-width: 30vw;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      min-height:100vh;
+      padding:8px;
+      color:#111;
+      overflow:hidden;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .topbar{
+      width:95vw;
+      background:var(--header-bg);
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:8px 16px;
+      font-weight:700;
+      gap:8px;
+      flex-wrap: wrap;
+    }
+
+    .reset-btn{
+      background:#000;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      padding:8px 20px;
+      cursor:pointer;
+      font-weight:700;
+      font-size:2.2vh;
+      transition:0.1s;
+    }
+    .reset-btn:active{transform:scale(0.96);opacity:0.9;}
+
+    .dropdown{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-weight:700;
+      font-size:2.2vh;
+    }
+
+    select{
+      border-radius:8px;
+      padding:5px 10px;
+      font-size:2.2vh;
+      border:1px solid #999;
+      background:#fff;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .container{
+      display:grid;
+      grid-template-columns:repeat(3, var(--col-width));
+      gap:var(--gap);
+      margin-top:10px;
+      justify-content:center;
+      align-items:start;
+      width:100%;
+      max-width:calc(3 * var(--col-width) + 2 * var(--gap));
+    }
+
+    .col{
+      display:flex;
+      flex-direction:column-reverse;
+      align-items:stretch;
+      gap:8px;
+    }
+
+    .direction{
+      order:5;
+      background:#222;
+      color:#fff;
+      padding:1vh;
+      border-radius:10px;
+      text-align:center;
+      font-weight:800;
+      font-size:2vh;
+      letter-spacing:0.5px;
+    }
+
+    .item{
+      border-radius:var(--radius);
+      height:16vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      cursor:pointer;
+      transition:transform 0.1s, box-shadow 0.1s, filter 0.1s;
+      overflow:hidden;
+      box-shadow:0 2px 6px rgba(0,0,0,0.08);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .item:active{
+      transform:scale(0.95);
+      filter:brightness(1.2);
+    }
+
+    .icon{
+      font-size:5vh;
+      margin-bottom:4px;
+      color:#fff;
+      pointer-events:none;
+    }
+    .count{
+      font-size:3vh;
+      font-weight:900;
+      color:#fff;
+      line-height:1;
+    }
+    .type-label{
+      font-size:1.8vh;
+      font-weight:700;
+      margin-top:2px;
+    }
+
+    .mobil{background:var(--red);}
+    .motor{background:var(--green);}
+    .truk{background:var(--blue);}
+    .sepeda{background:var(--yellow);}
+    .sepeda .icon, .sepeda .count, .sepeda .type-label{color:#111;}
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="dropdown">
+      <label for="lebarPendekat">LEBAR PENDEKAT:</label>
+      <select id="lebarPendekat">
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+      </select>
+    </div>
+
+    <button class="reset-btn" id="resetBtn">RESET</button>
+    <div id="datetime">--:--:--</div>
+  </div>
+
+  <div class="container">
+    <!-- BELOK KIRI -->
+    <div class="col">
+      <div class="item mobil"><i class="fa-solid fa-car icon"></i><div class="count">0</div><div class="type-label">Mobil</div></div>
+      <div class="item motor"><i class="fa-solid fa-motorcycle icon"></i><div class="count">0</div><div class="type-label">Motor</div></div>
+      <div class="item truk"><i class="fa-solid fa-truck icon"></i><div class="count">0</div><div class="type-label">Truk</div></div>
+      <div class="item sepeda"><i class="fa-solid fa-bicycle icon"></i><div class="count">0</div><div class="type-label">Sepeda</div></div>
+      <div class="direction">BELOK KIRI</div>
+    </div>
+
+    <!-- LURUS -->
+    <div class="col">
+      <div class="item mobil"><i class="fa-solid fa-car icon"></i><div class="count">0</div><div class="type-label">Mobil</div></div>
+      <div class="item motor"><i class="fa-solid fa-motorcycle icon"></i><div class="count">0</div><div class="type-label">Motor</div></div>
+      <div class="item truk"><i class="fa-solid fa-truck icon"></i><div class="count">0</div><div class="type-label">Truk</div></div>
+      <div class="item sepeda"><i class="fa-solid fa-bicycle icon"></i><div class="count">0</div><div class="type-label">Sepeda</div></div>
+      <div class="direction">LURUS</div>
+    </div>
+
+    <!-- BELOK KANAN -->
+    <div class="col">
+      <div class="item mobil"><i class="fa-solid fa-car icon"></i><div class="count">0</div><div class="type-label">Mobil</div></div>
+      <div class="item motor"><i class="fa-solid fa-motorcycle icon"></i><div class="count">0</div><div class="type-label">Motor</div></div>
+      <div class="item truk"><i class="fa-solid fa-truck icon"></i><div class="count">0</div><div class="type-label">Truk</div></div>
+      <div class="item sepeda"><i class="fa-solid fa-bicycle icon"></i><div class="count">0</div><div class="type-label">Sepeda</div></div>
+      <div class="direction">BELOK KANAN</div>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+
+    document.querySelectorAll('.item').forEach(box=>{
+      const span = box.querySelector('.count');
+      const tambah = ()=>{ span.textContent = parseInt(span.textContent) + 1; };
+      // Pointerdown agar bisa di iPhone & Android
+      box.addEventListener('pointerdown', tambah, { passive: true });
+    });
+
+    document.getElementById('resetBtn').addEventListener('click',()=>{
+      document.querySelectorAll('.count').forEach(c=>c.textContent='0');
+    });
+
+    function updateTime(){
+      const now=new Date();
+      const tgl=now.toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit',year:'numeric'});
+      const jam=now.toLocaleTimeString('id-ID',{hour12:false});
+      document.getElementById('datetime').textContent=`${tgl} ${jam}`;
+    }
+    setInterval(updateTime,1000);
+    updateTime();
+  </script>
+</body>
+</html>
